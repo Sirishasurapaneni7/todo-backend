@@ -21,6 +21,7 @@ mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/mern-todo
 const Todo = require('./models/Todo');
 
 // Routes
+
 // GET /todos - Get all todos
 app.get('/todos', async (req, res) => {
   try {
@@ -77,8 +78,10 @@ app.delete('/todos/:id', async (req, res) => {
   }
 });
 
-// Export app
-module.exports = app;
+// Homepage route (for Render)
+app.get('/', (req, res) => {
+  res.send('Todo API is running...');
+});
 
 // Start server
 const PORT = process.env.PORT || 5000;
